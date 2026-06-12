@@ -1,4 +1,6 @@
 from typing import Callable
+import inspect
+
 
 def match_kwargs(function: Callable, **kwargs) -> dict:
     """Matches Arguments with Function
@@ -14,12 +16,6 @@ def match_kwargs(function: Callable, **kwargs) -> dict:
         respective values.
 
     """
-    arg_count = function.__code__.co_argcount
-    args = function.__code__.co_varnames[:arg_count]
+    signature = inspect.signature(function)
 
-    args_dict = {}
-    for k, v in kwargs.items():
-        if k in args:
-            args_dict[k] = v
-
-    return args_dict
+    return {k: v for k, v in kwargs.items() if k in signature.parameters}
